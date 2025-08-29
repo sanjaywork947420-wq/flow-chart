@@ -1,0 +1,162 @@
+:root {
+  /* Neutral shades */
+  --color-white: #ffffff;
+  --color-lite-white-: rgb(255, 255, 255,.6);
+  --color-light-gray: #e0e0e0;
+  --color-dark-gray: #2d2d2d;
+
+  /* Primary brand colors */
+  --color-primary: #4f46e5;      /* Indigo */
+  --color-primary-light: #818cf8;
+  --color-primary-dark: #3730a3;
+
+  /* Accent colors */
+  --color-accent: rgb(255, 208, 0);       /* Orange */
+  --color-accent-light: #fdba74;
+  --color-accent-dark: #c2410c;
+
+  /* Backgrounds */
+  --page-bg: var(--color-light-gray);
+  --form-bg: var(--color-white);
+
+  /* Decorative shapes */
+  --circle-primary-bg: var(--color-primary);
+  --circle-secondary-bg: var(--color-accent);
+  --rect-bg: var(--color-primary-dark);
+}
+
+
+/* Form container */
+.formContainer {
+  background:var(--color-lite-white-);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 20px;
+  width: 350px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  animation: formEnter 1s;
+  position: relative; /* create its own stacking context */
+  z-index: 10;        /* make sure it stays clickable */
+
+  box-shadow: 10px 10px 5px rgb(0, 0, 0,.2) ;
+}
+
+
+@keyframes formEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  80% {
+    transform: scale(1.1);
+  }
+  100% {
+     backdrop-filter: blur(20px);
+     opacity: 1;
+  
+   
+  
+    transform: scale(1);
+  }
+}
+
+/* Page background */
+.pageBackground {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+background: var(--color-dark-gray);
+  overflow: hidden;
+  width: 100vw;
+  position: relative;
+
+}
+
+/* Decorative circles */
+.circlePrimary {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  background-color: var(--circle-primary-bg);
+  z-index: 2;
+  transform: rotate(45deg);
+  left: 58%;
+  top: 62%;
+  animation: circlePrimaryAnimate 2s ease-in-out;
+  border-radius: 50%;
+  transition: all 0.5s;
+  
+  box-shadow: 10px 10px 5px rgb(0, 0, 0,.2) ;
+}
+
+.circleSecondary {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  background-color: var(--circle-secondary-bg);
+  z-index: 1;
+  transform: rotate(45deg);
+  left: 30%;
+  top: 10%;
+  animation: circleSecondaryAnimate 2s ease-in-out;
+  border-radius: 50%;
+  transition: all 0.5s;
+  
+  box-shadow: 10px 10px 5px rgb(0, 0, 0,.2) ;
+}
+
+/* Decorative rectangle */
+.backgroundRect {
+  width: 200vw;
+  height: 200vh;
+  position: absolute;
+  background-color: var(--rect-bg);
+  z-index: 1;
+  left: 47%;
+  transform: rotate(20deg);
+  transition: all 0.5s;
+  top: 0;
+  animation: rectEnter 2s ease-in-out;
+}
+
+/* Animations */
+@keyframes rectEnter {
+  0% {
+    left: 110%;
+  }
+  70% {
+    left: 42%;
+  }
+  100% {
+    left: 47%;
+  }
+}
+
+@keyframes circlePrimaryAnimate {
+  0% {
+    opacity: 0;
+    left: 100%;
+    top: 0;
+  }
+  100% {
+    opacity: 100%;
+    left: 58%;
+    top: 62%;
+  }
+}
+
+@keyframes circleSecondaryAnimate {
+  0% {
+    opacity: 0;
+    left: -100%;
+    top: 100%;
+  }
+  100% {
+    opacity: 100%;
+    left: 30%;
+    top: 10%;
+  }
+}
